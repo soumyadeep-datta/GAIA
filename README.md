@@ -32,16 +32,16 @@ GAIA follows an **MVVM** structure with a reactive data flow, which maps closely
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  SwiftUI Views (ContentView, panels, HUD)                │
-│  — declarative UI, equivalent role to Jetpack Compose     │
+│  SwiftUI Views (ContentView, panels, HUD)               │
+│  — declarative UI, equivalent role to Jetpack Compose   │
 └───────────────────────────┬─────────────────────────────┘
                             │  @Published / Combine bindings
                             │  (equivalent role to StateFlow)
 ┌───────────────────────────▼─────────────────────────────┐
-│  GAIAEngine  (ObservableObject, @MainActor)               │
-│  — the ViewModel / coordinator. Owns subsystems, wires    │
-│    reactive bindings, manages app lifecycle.              │
-└──┬─────────┬──────────┬──────────┬──────────┬────────────┘
+│  GAIAEngine  (ObservableObject, @MainActor)             │
+│  — the ViewModel / coordinator. Owns subsystems, wires  │
+│    reactive bindings, manages app lifecycle.            │
+└──┬─────────┬──────────┬──────────┬──────────┬────────────
    │         │          │          │          │
 ┌──▼──┐  ┌───▼───┐  ┌───▼────┐  ┌──▼─────┐  ┌─▼──────────┐
 │Biome│  │ Sound │  │Particle│  │ Object │  │  World     │
