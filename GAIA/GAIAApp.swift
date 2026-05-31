@@ -1,32 +1,22 @@
-//
-//  GAIAApp.swift
-//  GAIA
-//
-//  Created by Soumyadeep Datta on 28/05/26.
-//
-
 import SwiftUI
 import SwiftData
 
 @main
 struct GAIAApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
+    // Closure-based property init avoids the "unreachable catch" compiler warning
+    let container: ModelContainer = {
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try ModelContainer(for: SessionRecord.self)
         } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+            fatalError("Failed to initialise SwiftData ModelContainer: \(error)")
         }
     }()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(modelContext: container.mainContext)
+                .ignoresSafeArea()
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(container)
     }
 }

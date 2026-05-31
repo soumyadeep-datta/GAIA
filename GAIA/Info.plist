@@ -2,9 +2,27 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>GAIA reads your environment to compose music from it</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>GAIA uses the microphone for spatial audio</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>GAIA uses your location to derive world coordinates for memory anchors</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GAIA uses local networking for collaborative jam sessions</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>GAIA uses your music library to layer songs with your environment</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_gaia-jam._tcp</string>
+		<string>_gaia-jam._udp</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
+		<string>audio</string>
 	</array>
 </dict>
 </plist>

@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1AA87A1C2FC9142F00B62AFA /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AA87A1B2FC9142F00B62AFA /* AudioKit */; };
+		1AA87A1E2FC9143400B62AFA /* SoundpipeAudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AA87A1D2FC9143400B62AFA /* SoundpipeAudioKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		1AA879982FC8E77700B62AFA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -23,10 +28,25 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		1AD510EC2FCBE0C3002022DC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1AA879862FC8E77500B62AFA /* GAIA.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GAIA.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AA879972FC8E77700B62AFA /* GAIATests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GAIATests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AA879A12FC8E77800B62AFA /* GAIAUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GAIAUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1AD510D32FCBE0C0002022DC /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		1AD510D52FCBE0C0002022DC /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -65,6 +85,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1AA87A1E2FC9143400B62AFA /* SoundpipeAudioKit in Frameworks */,
+				1AA87A1C2FC9142F00B62AFA /* AudioKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +113,7 @@
 				1AA879882FC8E77500B62AFA /* GAIA */,
 				1AA8799A2FC8E77800B62AFA /* GAIATests */,
 				1AA879A42FC8E77800B62AFA /* GAIAUITests */,
+				1AA87A1A2FC9142F00B62AFA /* Frameworks */,
 				1AA879872FC8E77500B62AFA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -105,6 +128,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		1AA87A1A2FC9142F00B62AFA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1AD510D32FCBE0C0002022DC /* WidgetKit.framework */,
+				1AD510D52FCBE0C0002022DC /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -115,6 +147,7 @@
 				1AA879822FC8E77500B62AFA /* Sources */,
 				1AA879832FC8E77500B62AFA /* Frameworks */,
 				1AA879842FC8E77500B62AFA /* Resources */,
+				1AD510EC2FCBE0C3002022DC /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -125,6 +158,8 @@
 			);
 			name = GAIA;
 			packageProductDependencies = (
+				1AA87A1B2FC9142F00B62AFA /* AudioKit */,
+				1AA87A1D2FC9143400B62AFA /* SoundpipeAudioKit */,
 			);
 			productName = GAIA;
 			productReference = 1AA879862FC8E77500B62AFA /* GAIA.app */;
@@ -208,6 +243,10 @@
 			);
 			mainGroup = 1AA8797D2FC8E77500B62AFA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1AA879BB2FC8EA1D00B62AFA /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */,
+				1AA879BC2FC8EA2800B62AFA /* XCRemoteSwiftPackageReference "AudioKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1AA879872FC8E77500B62AFA /* Products */;
 			projectDirPath = "";
@@ -595,6 +634,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1AA879BB2FC8EA1D00B62AFA /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/SoundpipeAudioKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.4;
+			};
+		};
+		1AA879BC2FC8EA2800B62AFA /* XCRemoteSwiftPackageReference "AudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1AA87A1B2FC9142F00B62AFA /* AudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AA879BC2FC8EA2800B62AFA /* XCRemoteSwiftPackageReference "AudioKit" */;
+			productName = AudioKit;
+		};
+		1AA87A1D2FC9143400B62AFA /* SoundpipeAudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AA879BB2FC8EA1D00B62AFA /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */;
+			productName = SoundpipeAudioKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1AA8797E2FC8E77500B62AFA /* Project object */;
 }
